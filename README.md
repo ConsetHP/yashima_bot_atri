@@ -24,6 +24,10 @@ A QQ-bot that dedicates to a specific QQ channel, originated from [kusa_bot](htt
 
 - Work in progress ...
 
+## Dependency
+
+- Work in progress ...
+
 ## Documentation
 
 See [NoneBot Docs](https://v2.nonebot.dev/) | [QueQiao Docs](https://github.com/17TheWord/QueQiao/wiki)
@@ -32,10 +36,3 @@ After installed NoneBot:
 - Run `pip install -r requierments.txt`
 - Run `python -m playwright install chromium-headless-shell`
 - Dupliacate file `config/_yashima_config.toml` and rename it with `yashima_config.toml`
-
-## Special thanks
-
-- [NoneBot](https://github.com/nonebot/nonebot2) : multi-platform chatbot framework
-- [NoneBot-Plugin-MCQQ](https://github.com/17TheWord/nonebot-plugin-mcqq) : migrated mc-qq chat synchronizing features from it because it uses [`Nonebot Plugin
-SAA`](https://github.com/MountainDash/nonebot-plugin-send-anything-anywhere) which doesn't support send messages to onebot v11 qq-guild
-- [Bison](https://github.com/MountainDash/nonebot-bison) : migrated website subscribting features from it due to the same reason mentioned above
