@@ -1,39 +1,30 @@
 [project]
-name = "yashima-atri"
+name = "yashima-bot"
 version = "0.1.0"
-description = "アトリは高性能ですから！"
-requires-python = ">=3.9"
+description = "yashima-bot"
+readme = "README.md"
+requires-python = ">=3.11, <4.0"
 dependencies = [
-    "nonebot2[all]",
-    "nonebot-adapter-onebot",
-    "nonebot-plugin-logpile",
+    "nonebot2>=2.5.0",
+    "nonebot-adapter-qq>=1.7.4",
+    "nonebot-plugin-localstore>=0.7.4",
+    "nonebot_plugin_chatrecorder>=0.7.0",
+    "nonebot-plugin-apscheduler>=0.5.0",
 ]
 
 [tool.nonebot]
-### NoneBot 配置 ###
-
-# NoneBot 加载的 Adapter 列表
-# 使用 "nb adapter" 命令来管理
-adapters = [
-    { name = "OneBot V11", module_name = "nonebot.adapters.onebot.v11" },
-    {name = "Minecraft", module_name = "nonebot.adapters.minecraft"},
-]
-
-# NoneBot 加载的插件名列表
-# 使用 "nb plugin" 命令来管理，或者手动增删
-plugins = [
-    "nonebot_plugin_logpile",
-    "nonebot_plugin_apscheduler",
-    "nonebot_plugin_guild_patch",
-    "nonebot_plugin_htmlrender",
-]
-
-# NoneBot 加载的插件文件夹列表，会加载这些文件夹下的所有 Python 模块
 plugin_dirs = ["src/plugins"]
-
-# 要加载的 NoneBot 内置插件列表
 builtin_plugins = ["echo"]
 
+[tool.nonebot.plugins]
+"@local" = []
+nonebot-plugin-localstore = ["nonebot_plugin_localstore"]
+nonebot_plugin_chatrecorder = ["nonebot_plugin_chatrecorder"]
+nonebot-plugin-apscheduler = ["nonebot_plugin_apscheduler"]
+
+[tool.nonebot.adapters]
+"@local" = []
+nonebot-adapter-qq = [{name = "QQ", module_name = "nonebot.adapters.qq"}]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
