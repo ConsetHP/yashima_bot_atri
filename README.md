@@ -27,11 +27,75 @@ A QQ-bot that dedicates to a specific QQ channel, originated from [kusa_bot](htt
 
 - Work in progress ...
 
-## Documentation
+## Configuration
+See [NoneBot dotenv 配置文件](https://nonebot.dev/docs/appendices/config#dotenv-%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6). Below are some nessasary configurations in your `.env.{ENVIRONMENT}`
+***
+NoneBot Plugin ORM
+```dotenv
+# 数据库地址
+SQLALCHEMY_DATABASE_URL=sqlite+aiosqlite:///data/saves/dev.db
+# log sql语句，debug用
+SQLALCHEMY_ECHO=false
+# 迁移脚本目录路径
+ALEMBIC_VERSION_LOCATIONS='{
+    "yashima_wordcloud": "src/yashima_wordcloud/migrations"
+}'
+```
+***
+NoneBot Plugin LocalStore
+```dotenv
+# config data cache存储在当前工作空间下
+LOCALSTORE_USE_CWD=true
+```
+***
+NoneBot Plugin ChatRecorder
+```dotenv
+# 是否记录机器人自己发送的消息
+CHATRECORDER_RECORD_SEND_MSG=false
+```
+***
+Yashima Wordcloud
+```dotenv
+# 词云字体路径
+WORDCLOUD_FONT_PATH="data/fonts/your font.otf"
+# 目标群聊openid，不是QQ群号
+WORDCLOUD_TARGET_GROUP="group openid can be found in stdout logs as long as the bot is connected and someone has sent a message in your group"
+```
+***
+NoneBot QQ Adapter
+```dotenv
+DRIVER=~httpx+~websockets
+QQ_BOTS='
+[
+  {
+    "id": "your bot id",
+    "token": "your bot token",
+    "secret": "your bot secret",
+    "intent": {
+      "guilds": false,
+      "guild_members": false,
+      "guild_messages": false,
+      "guild_message_reactions": false,
+      "direct_message": false,
+      "open_forum_event": false,
+      "audio_live_member": false,
+      "group_members": true,
+      "c2c_group_at_messages": true,
+      "interaction": true,
+      "message_audit": false,
+      "forum_event": false,
+      "audio_action": false,
+      "at_messages": false
+    },
+    "use_websocket": true
+  }
+]
+'
+```
 
-See [NoneBot Docs](https://v2.nonebot.dev/) | [QueQiao Docs](https://github.com/17TheWord/QueQiao/wiki)
+## Installation
+
+See [NoneBot Docs](https://v2.nonebot.dev/)
 
 After installed NoneBot:
 - Run `pip install -r requierments.txt`
-- Run `python -m playwright install chromium-headless-shell`
-- Dupliacate file `config/_yashima_config.toml` and rename it with `yashima_config.toml`
