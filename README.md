@@ -98,4 +98,4 @@ QQ_BOTS='
 See [NoneBot Docs](https://v2.nonebot.dev/)
 
 After installed NoneBot:
-- Run `pip install -r requierments.txt`
+- Run `pip install -r requirements.txt`
