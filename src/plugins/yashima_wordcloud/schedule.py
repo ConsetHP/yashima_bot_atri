@@ -33,6 +33,7 @@ async def push_wordcloud():
         scene_ids=[target_group],
         time_start=yesterday,
         time_stop=now,
+        exclude_user_ids=plugin_config.wordcloud_exclude_users,
         types=["message"],  # 排除机器人自己的消息
     )
     logger.info(f"查询完成，共{len(msgs)}条消息")

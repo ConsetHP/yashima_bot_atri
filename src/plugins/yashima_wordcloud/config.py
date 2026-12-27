@@ -15,6 +15,7 @@ class Config(BaseModel, arbitrary_types_allowed=True):
     wordcloud_background_color: str = "white"
     wordcloud_font_path: str = ""
     wordcloud_colormap: str = "viridis"
+    wordcloud_exclude_users: list[str] = []
 
 
 def load_word_file(filename: str) -> set[str]:
