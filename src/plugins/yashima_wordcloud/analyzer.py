@@ -41,6 +41,22 @@ def remove_unnessasary_messages(msg: str) -> str:
     return msg
 
 
+def exclude_special_msg(msg: str) -> str:
+    def exclude_forward_msg(msg: str) -> str:
+        if msg.startswith("[群聊的聊天记录]"):
+            return ""
+        return msg
+
+    def exclude_app_card(msg: str) -> str:
+        if msg.startswith("[卡片消息]"):
+            return ""
+        return msg
+
+    msg = exclude_forward_msg(msg)
+    msg = exclude_app_card(msg)
+    return msg
+
+
 def _get_userdict() -> set[str]:
     return load_word_file("userdict.txt")
 
@@ -111,7 +127,7 @@ async def get_wordcloud_img(messages: list[str]) -> BytesIO | None:
     """分析消息并渲染词云图片"""
     command_start = tuple(i for i in global_config.command_start if i)
     combined = " ".join(
-        per_message
+        exclude_special_msg(per_message)
         for per_message in messages
         if not per_message.startswith(command_start)
     )
